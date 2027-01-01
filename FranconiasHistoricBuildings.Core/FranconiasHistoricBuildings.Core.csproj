@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../ModVersion.props" />
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>FranconiasHistoricBuildings.Core</AssemblyName>
+    <RootNamespace>FranconiasHistoricBuildings</RootNamespace>
+    <AssemblyTitle>Franconias Historic Buildings – Core</AssemblyTitle>
+    <DisableFastUpToDateCheck Condition="'$(DeployToCS2)' == 'true'">true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <ItemGroup>
+    <UpToDateCheckInput Include="../ModVersion.props" />
+    <EmbeddedResource Include="AssetTexts.tsv" LogicalName="FranconiasHistoricBuildings.AssetTexts.tsv" />
+    <EmbeddedResource Include="Editor/Hofziele.js" LogicalName="FranconiasHistoricBuildings.Hofziele.js" />
+    <Content Include="../LICENSE;Editor/Maps/CREDITS.md" CopyToOutputDirectory="PreserveNewest" TargetPath="%(Filename)%(Extension)" />
+    <Content Include="Editor/Maps/*.jpg" CopyToOutputDirectory="PreserveNewest" TargetPath="UI~/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CheckCoreVersion" BeforeTargets="PrepareForBuild">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', '^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$'))"
+           Text="Die Version in ModVersion.props muss aus drei Zahlen bestehen (Hauptversion.Nebenversion.Patch)." />
+  </Target>
+  <Target Name="InstallCore" AfterTargets="Build"
+          Condition="'$(DeployToCS2)' == 'true' and '$(ModPublisherCommand)' == '' and '$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true'">
+    <Error Condition="'$(CS2ModsPath)' == ''" Text="CS2ModsPath fehlt. Bitte den lokalen Mods-Ordner in CS2.local.props angeben." />
+    <MakeDir Directories="$(CS2ModsPath)/$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(CS2ModsPath)/$(AssemblyName)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(Content)" DestinationFiles="@(Content->'$(CS2ModsPath)/$(AssemblyName)/%(TargetPath)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Core $(Version) installiert in $(CS2ModsPath)/$(AssemblyName)/$(TargetFileName)" />
+  </Target>
+  <Import Project="Properties/Publishing.targets" Condition="Exists('Properties/Publishing.targets')" />
+</Project>

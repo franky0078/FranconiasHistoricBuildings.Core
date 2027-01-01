@@ -1,0 +1,12 @@
+* text=auto
+*.cs text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.md text eol=lf
+*.sln text eol=crlf
+*.js text eol=lf
+*.tsv text eol=lf
+*.jpg binary
+*.png binary
+*.pubxml text eol=lf
+*.targets text eol=lf

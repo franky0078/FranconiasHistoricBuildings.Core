@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>10.0</LangVersion>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <CS2ManagedPath Condition="'$(CS2ManagedPath)' == ''">$(CSII_MANAGEDPATH)</CS2ManagedPath>
+    <CS2ManagedPath Condition="'$(CS2ManagedPath)' == ''">$(CS2_MANAGED)</CS2ManagedPath>
+    <CS2ManagedPath Condition="'$(CS2ManagedPath)' == '' and '$(CSII_INSTALLATIONPATH)' != ''">$(CSII_INSTALLATIONPATH)/Cities2_Data/Managed</CS2ManagedPath>
+    <CS2ManagedPath Condition="'$(CS2ManagedPath)' == '' and '$(OS)' == 'Windows_NT'">$(MSBuildProgramFiles32)/Steam/steamapps/common/Cities Skylines II/Cities2_Data/Managed</CS2ManagedPath>
+    <CS2ModsPath Condition="'$(CS2ModsPath)' == '' and '$(CSII_USERDATAPATH)' != ''">$(CSII_USERDATAPATH)/Mods</CS2ModsPath>
+    <CS2ModsPath Condition="'$(CS2ModsPath)' == '' and '$(USERPROFILE)' != ''">$(USERPROFILE)/AppData/LocalLow/Colossal Order/Cities Skylines II/Mods</CS2ModsPath>
+  </PropertyGroup>
+  <Import Project="CS2.local.props" Condition="Exists('$(MSBuildThisFileDirectory)CS2.local.props')" />
+  <PropertyGroup>
+    <DeployToCS2 Condition="'$(DeployToCS2)' == '' and '$(OS)' == 'Windows_NT' and '$(CI)' != 'true'">true</DeployToCS2>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameAssembly Include="Game;UnityEngine;UnityEngine.CoreModule;Unity.Entities;Unity.Collections;Unity.Mathematics" />
+    <GameAssembly Include="Colossal.Core;Colossal.Collections;Colossal.IO.AssetDatabase;Colossal.Mathematics" />
+    <GameAssembly Include="cohtml.Net;Colossal.Localization;Colossal.UI;Colossal.UI.Binding;Colossal.Logging;Colossal.PSI.Common" />
+    <Reference Include="@(GameAssembly)">
+      <HintPath>$(CS2ManagedPath)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(CS2ManagedPath)/%(GameAssembly.Identity).dll')"
+           Text="%(GameAssembly.Identity).dll fehlt. CS2ManagedPath in CS2.local.props auf Cities2_Data/Managed setzen. Siehe README.md." />
+  </Target>
+</Project>

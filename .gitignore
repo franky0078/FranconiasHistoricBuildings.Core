@@ -1,0 +1,38 @@
+# GitHub enthält nur den Core, seine Laufzeitdaten und die Projektunterlagen.
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/FranconiasHistoricBuildings.Core.sln
+!/Directory.Build.props
+!/ModVersion.props
+!/CS2.local.props.example
+
+# Quellcode, auch für weitere Gebäudeprofile.
+!/FranconiasHistoricBuildings.Core/
+!/FranconiasHistoricBuildings.Core/**/
+!/FranconiasHistoricBuildings.Core/FranconiasHistoricBuildings.Core.csproj
+!/FranconiasHistoricBuildings.Core/**/*.cs
+!/FranconiasHistoricBuildings.Core/AssetTexts.tsv
+!/FranconiasHistoricBuildings.Core/Editor/Hofziele.js
+!/FranconiasHistoricBuildings.Core/Editor/Maps/*.jpg
+!/FranconiasHistoricBuildings.Core/Editor/Maps/CREDITS.md
+
+# Titelbild der README. Alle weiteren Publishing-Dateien bleiben lokal.
+!/FranconiasHistoricBuildings.Core/Properties/Thumbnail.png
+
+# Auch erzeugte C#-Dateien, lokale Prüfungen und Werkzeuge ausschließen.
+[Bb]in/
+[Oo]bj/
+.vs/
+artifacts/
+PublishTemp/
+[Tt]est/
+[Tt]ests/
+[Tt]est[Rr]esults/
+*.Tests/
+*Tests.cs
+*Test.cs
+*.local.cs
+tools/

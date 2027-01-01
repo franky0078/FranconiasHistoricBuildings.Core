@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <CS2ManagedPath>E:\SteamLibrary\steamapps\common\Cities Skylines II\Cities2_Data\Managed</CS2ManagedPath>
+    <DeployToCS2>true</DeployToCS2>
+  </PropertyGroup>
+</Project>

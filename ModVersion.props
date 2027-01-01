@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Nur diese Nummer ändern (Hauptversion.Nebenversion.Patch), dann neu bauen. -->
+    <Version>0.7.0</Version>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <FileVersion>$(Version).0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

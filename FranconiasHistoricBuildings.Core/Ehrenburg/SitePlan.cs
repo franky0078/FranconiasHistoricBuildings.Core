@@ -7,6 +7,7 @@ namespace FranconiasHistoricBuildings.Ehrenburg
     {
         internal const string Id = "FHB_Ehrenburg", Title = "Schloss Ehrenburg", Model = "EhrenburgHof";
         internal const int Capacity = 100, Attractiveness = 95, Width = 12, Depth = 24;
+        internal const int FirstSidePath = 75, FirstSideNode = 56;
         internal const string AssetGuid = "00deb0a880445b00ba0298fa8f0974da";
         internal const string Marker = "58b52500f3ef5e2b83ae1f288a0f963a";
         internal const string Layout = "1:850,2:500,3:500,4:300,5:625,6:250,7:800,8:850,9:500,11:500,13:500,15:500,17:465,18:465,19:465,20:465,22:560,23:485,25:420,26:535,29:490,30:615,31:470,32:540,37:550,38:480,39:450,40:540,41:500,50:500,57:500,62:500,63:500,66:500,67:500,73:500";
@@ -72,6 +73,8 @@ namespace FranconiasHistoricBuildings.Ehrenburg
                 P(-11.61f, 0.047f, 89.65f),
                 P(22.2f, 0.047f, 90.08f),
                 P(40.99f, 0.047f, 80.98f),
+                P(22.2f, 0f, 95.945f),
+                P(-23.26f, 0f, 95.945f),
             });
             // Straßenanschluss
             plan.Connect(0, 1);
@@ -160,6 +163,9 @@ namespace FranconiasHistoricBuildings.Ehrenburg
             plan.Connect(54, 40, P(19.42f, 0.047f, 88.29f), P(17.51f, 0.047f, 85.78f));
             plan.Connect(54, 55, P(27.2f, 0.047f, 90.5f), P(40.5f, 0.047f, 85f));
             plan.Connect(55, 39, P(41.5f, 0.047f, 76f), P(36f, 0.047f, 74f));
+            // Seitliche Straßenanschlüsse
+            plan.Connect(56, 54, P(22.2f, 0.01567f, 93.99f), P(22.2f, 0.03133f, 92.035f));
+            plan.Connect(57, 52, P(-23.26f, 0.01567f, 94.62333f), P(-23.26f, 0.03133f, 93.30167f));
         }
     }
 }

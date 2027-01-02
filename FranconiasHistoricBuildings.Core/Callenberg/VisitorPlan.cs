@@ -16,6 +16,7 @@ namespace FranconiasHistoricBuildings.Callenberg
         internal int[] Weights { get; set; }
         internal bool Custom { get; set; }
         internal virtual int EntranceNode => CourtyardBonus.Gate;
+        internal virtual bool IsSideEntrance(int node) => false;
         internal virtual int2 Range(int index) => StopLayout.Range(index);
         internal virtual VisitorPlan Original() => new VisitorPlan(Side);
 

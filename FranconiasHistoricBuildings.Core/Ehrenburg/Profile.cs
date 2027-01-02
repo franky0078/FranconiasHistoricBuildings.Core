@@ -30,6 +30,7 @@ namespace FranconiasHistoricBuildings.Ehrenburg
     internal sealed class VisitorPlan : Shared.VisitorPlan
     {
         internal override int EntranceNode => 1;
+        internal override bool IsSideEntrance(int node) => node >= SitePlan.FirstSideNode && node < Nodes.Count;
         internal override Shared.VisitorPlan Original() => new VisitorPlan(Side);
 
         public VisitorPlan(int side) : base(side, SitePlan.Door(side), new float3(side, 0, 0))
@@ -47,7 +48,7 @@ namespace FranconiasHistoricBuildings.Ehrenburg
         // Die Mittelachse, beide seitlichen Hofzugänge und die Doppelarkade bleiben frei.
         internal override int2 Range(int i)
         {
-            if (i <= 0 || i >= Links.Count || i == 21 || (i >= 33 && i <= 36) ||
+            if (i <= 0 || i >= SitePlan.FirstSidePath || i >= Links.Count || i == 21 || (i >= 33 && i <= 36) ||
                 i == 42 || i == 43 || i == 60 || i == 61) return default;
             if (i >= 9 && i <= 16) return new int2(180, 820);
             if (i <= 8 || i >= 44)

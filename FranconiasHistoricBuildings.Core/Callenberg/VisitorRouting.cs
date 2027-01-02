@@ -31,12 +31,18 @@ namespace FranconiasHistoricBuildings.Callenberg
 
         public WalkingDistances(VisitorPlan plan, string layout = null)
         {
-            // Die Abschnitte bis zur ersten Verzweigung sind für alle Ziele gleich.
+            // Wegkosten ab dem nächsten angeschlossenen Platzknoten messen.
+            // Die Straße und die Zuführung bis zum Knoten bezahlt die normale Wegsuche.
             var distances = new float[plan.Nodes.Count];
             for (int i = 0; i < distances.Length; i++) distances[i] = float.PositiveInfinity;
             distances[plan.EntranceNode] = 0;
             var lengths = new float[plan.Links.Count];
-            for (int i = 0; i < lengths.Length; i++) lengths[i] = MathUtils.Length(plan.Links[i].Curve);
+            for (int i = 0; i < lengths.Length; i++)
+            {
+                var (ends, curve) = plan.Links[i];
+                if (plan.IsSideEntrance(ends.x)) distances[ends.y] = 0;
+                lengths[i] = MathUtils.Length(curve);
+            }
             for (int pass = 1; pass < distances.Length; pass++)
             {
                 bool changed = false;
@@ -62,7 +68,8 @@ namespace FranconiasHistoricBuildings.Callenberg
                     float gap = MathUtils.Distance(curve, point, out float t);
                     if (gap >= best) continue;
                     best = gap;
-                    approach = ends.x < plan.EntranceNode || ends.y < plan.EntranceNode;
+                    approach = ends.x < plan.EntranceNode || ends.y < plan.EntranceNode ||
+                        plan.IsSideEntrance(ends.x);
                     walk = math.min(
                         distances[ends.x] + MathUtils.Length(MathUtils.Cut(curve, new float2(0, t))),
                         distances[ends.y] + MathUtils.Length(MathUtils.Cut(curve, new float2(t, 1))));

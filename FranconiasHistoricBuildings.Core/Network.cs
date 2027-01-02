@@ -17,10 +17,14 @@ namespace FranconiasHistoricBuildings
         internal static int Side(ObjectSubNetInfo[] saved)
         {
             // Bei zusammengefassten Wegen können auch die Knoten neu nummeriert sein.
+            // Bei mehreren Straßenanschlüssen bestimmt der mittlere Zugang
+            // die Ausrichtung, auch wenn der Editor die Seitenwege voranstellt.
+            ObjectSubNetInfo center = null;
             foreach (var item in saved)
-                if (item != null && item.m_ParentMesh.Equals(new int2(-1, 0)))
-                    return item.m_BezierCurve.a.x < 0 ? -1 : 1;
-            return saved[0].m_BezierCurve.a.x < 0 ? -1 : 1;
+                if (item != null && item.m_ParentMesh.Equals(new int2(-1, 0)) &&
+                    (center == null || math.abs(item.m_BezierCurve.a.x) < math.abs(center.m_BezierCurve.a.x)))
+                    center = item;
+            return (center ?? saved[0]).m_BezierCurve.a.x < 0 ? -1 : 1;
         }
 
         internal static bool IsPedestrianPath(ObjectSubNetInfo[] saved) =>
